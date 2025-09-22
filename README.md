@@ -1,69 +1,106 @@
-# React + TypeScript + Vite
+# Physics Study Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A comprehensive study portal for Class 11 Physics (Karnataka State Board PUC, NCERT syllabus) designed to help students prepare for board exams, CET, NEET, and JEE.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 🏠 Dashboard
+- Clean, modern interface with Physics as the main subject
+- Responsive design with beautiful gradients
 
-## Expanding the ESLint configuration
+### 📚 Physics Subject Page
+- All 15 Class 11 Physics chapters organized as clickable cards
+- Special "Mixed Quiz" option covering all chapters
+- Chapter numbering for easy navigation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 📖 Chapter Pages
+- Two main options for each chapter:
+  - **MCQ Quiz**: Interactive multiple choice questions
+  - **Question Paper**: Placeholder for exam-style papers (coming soon with Gemini API)
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 🧠 MCQ Quiz System
+- Shuffled question order for variety
+- Real-time scoring and feedback
+- Visual feedback with color-coded answers (green for correct, red for wrong, yellow for correct answer)
+- Final score display with percentage
+- Progress tracking
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+### 📝 Question Paper Generator
+- Placeholder for future Gemini API integration
+- Will generate exam-style papers with:
+  - Short answer questions
+  - Long answer questions
+  - Derivations
+  - Numerical problems
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Technical Stack
+
+- **React 19** with TypeScript
+- **Tailwind CSS** for styling
+- **Vite** for build tooling
+- **Component-based architecture** for maintainability
+
+## Project Structure
+
+```
+src/
+├── components/          # React components
+│   ├── Dashboard.tsx
+│   ├── PhysicsPage.tsx
+│   ├── ChapterPage.tsx
+│   ├── MCQQuiz.tsx
+│   └── QuestionPaperPage.tsx
+├── data/
+│   └── questions.ts     # Question banks for all chapters
+├── App.tsx             # Main application component
+└── main.tsx           # Application entry point
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Install dependencies:
+```bash
+npm install
 ```
+
+2. Start the development server:
+```bash
+npm run dev
+```
+
+3. Open your browser and navigate to the local development URL (usually `http://localhost:5173`)
+
+## Question Coverage
+
+Each chapter includes 5 carefully crafted MCQ questions covering:
+- **Physical world**: Fundamental concepts and scientific method
+- **Units and Measurement**: SI units and measurement principles
+- **Motion in a Straight Line**: Kinematics and motion equations
+- **Motion in a Plane**: Projectile motion and circular motion
+- **Laws of Motion**: Newton's laws and applications
+- **Work, Energy and Power**: Energy concepts and work-energy theorem
+- **System of Particles and Rotational Motion**: Center of mass and rotational dynamics
+- **Gravitation**: Universal gravitation and planetary motion
+- **Mechanical Properties of Solids**: Stress, strain, and elasticity
+- **Mechanical Properties of Fluids**: Pressure, buoyancy, and fluid dynamics
+- **Thermal Properties of Matter**: Heat, temperature, and thermal expansion
+- **Thermodynamics**: Laws of thermodynamics and heat engines
+- **Behaviour of Perfect Gas and Kinetic Theory**: Gas laws and molecular motion
+- **Oscillations**: Simple harmonic motion and pendulums
+- **Waves**: Wave properties and wave equations
+
+## Future Enhancements
+
+- Integration with Gemini API for dynamic question paper generation
+- User progress tracking and analytics
+- Additional subjects (Chemistry, Mathematics)
+- Advanced quiz features (timed quizzes, difficulty levels)
+- Offline support with PWA capabilities
+
+## Contributing
+
+This project is designed for educational purposes. Feel free to extend and customize for your specific needs.
+
+## License
+
+This project is open source and available under the MIT License.
